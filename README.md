@@ -65,6 +65,55 @@ bundle exec rake redmine:plugins:migrate RAILS_ENV=production
 3. If enabled, select the matching "Extra Notes" tab to view notes for that category.
    - If a category's tab is disabled, those notes appear in the regular "Notes" tab.
 
+### REST API
+
+When updating an issue or editing a journal, include `extra_note_type` in the
+same JSON/XML object as `notes`.
+
+Update an issue:
+
+```json
+{
+  "issue": {
+    "notes": "Updated through the REST API",
+    "extra_note_type": "default"
+  }
+}
+```
+
+Edit a journal:
+
+```json
+{
+  "journal": {
+    "notes": "Edited through the REST API",
+    "extra_note_type": "default"
+  }
+}
+```
+
+Remove the extra-note category from a journal by sending an empty
+`extra_note_type` value:
+
+```json
+{
+  "journal": {
+    "notes": "Edited through the REST API",
+    "extra_note_type": ""
+  }
+}
+```
+
+Issue responses include `extra_note_type` inside each journal only when
+`include=journals` is requested:
+
+```text
+GET /issues/123.json?include=journals
+```
+
+The API user must have the corresponding `add_extra_notes` or
+`edit_extra_notes` project permission.
+
 ## Uninstall
 
 ```bash
