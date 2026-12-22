@@ -1,4 +1,27 @@
 module ExtraNotesHelper
+  def self.extra_note_type_param_present?(params)
+    !extra_note_type_param(params).nil?
+  end
+
+  def self.extra_note_type_param(params)
+    nested_params =
+      params[:issue] ||
+      params['issue'] ||
+      params[:journal] ||
+      params['journal']
+
+    if nested_params
+      value =
+        if nested_params.respond_to?(:key?)
+          nested_params[:extra_note_type] || nested_params['extra_note_type']
+        end
+      return value unless value.nil?
+    end
+
+    params[:extra_note_type] ||
+      params['extra_note_type']
+  end
+
   def render_extra_notes_label(journal)
     render partial: 'extra_notes/extra_notes_label', locals: { journal: journal }
   end

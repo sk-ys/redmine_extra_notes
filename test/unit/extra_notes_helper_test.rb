@@ -1,6 +1,27 @@
 require File.expand_path('../test_helper', __dir__)
 
 class ExtraNotesHelperTest < ActiveSupport::TestCase
+  test 'extra_note_type_param accepts top-level parameters' do
+    assert_equal 'default', ExtraNotesHelper.extra_note_type_param(extra_note_type: 'default')
+  end
+
+  test 'extra_note_type_param accepts nested issue parameters' do
+    params = { issue: { extra_note_type: 'review' } }
+    assert_equal 'review', ExtraNotesHelper.extra_note_type_param(params)
+  end
+
+  test 'extra_note_type_param accepts nested journal parameters' do
+    params = { journal: { extra_note_type: 'review' } }
+    assert_equal 'review', ExtraNotesHelper.extra_note_type_param(params)
+  end
+
+  test 'extra_note_type_param_present? detects an explicitly empty value' do
+    assert ExtraNotesHelper.extra_note_type_param_present?(issue: { extra_note_type: '' })
+  end
+
+  test 'extra_note_type_param_present? rejects missing parameters' do
+    assert_not ExtraNotesHelper.extra_note_type_param_present?(issue: { notes: 'updated' })
+  end
   # ---------------------------------------------------------------------------
   # effective_key
   # ---------------------------------------------------------------------------
